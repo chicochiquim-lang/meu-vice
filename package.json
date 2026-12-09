@@ -1,0 +1,25 @@
+{
+  "name": "meu-vice-typescript",
+  "version": "1.0.0",
+  "description": "Meu Vice: mapa e diário com núcleo TypeScript",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test core.test.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chicochiquim-lang/meu-vice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/chicochiquim-lang/meu-vice/issues"
+  },
+  "homepage": "https://github.com/chicochiquim-lang/meu-vice#readme",
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "private": true
+}

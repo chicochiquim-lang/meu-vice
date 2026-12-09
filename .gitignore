@@ -5,3 +5,4 @@ meus-pontos-leonida*.json
 .env.*
 .DS_Store
 Thumbs.db
+node_modules/

@@ -2,6 +2,23 @@
 
 Aplicativo estático para PC, em português do Brasil. Mapa interativo, 10.254 locais de uma base comunitária, 99 categorias, ícones, favoritos, anotações e progresso manual.
 
+Site: https://chicochiquim-lang.github.io/meu-vice/
+
+## Desenvolvimento com TypeScript
+
+A migração é gradual. O núcleo `core.ts` usa TypeScript em modo estrito e reúne os tipos de atividades, backups e locais, validação de dados externos, armazenamento, mesclagem de diários, importação do projeto antigo e conversão de coordenadas. A interface do mapa continua em JavaScript e usa esse núcleo compilado.
+
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
+
+O compilador gera `build/core.js`, carregado antes da interface. Esse arquivo é versionado para manter a publicação atual do GitHub Pages pela branch `main`, sem exigir um servidor. Depois de alterar `core.ts`, compile e envie tanto a fonte quanto o JavaScript gerado. Não edite `build/core.js` diretamente.
+
+Os testes cobrem compatibilidade dos backups versão 1, favoritos, notas, visitas, importação antiga, rejeição de arquivos inválidos e a conversão das 10.254 coordenadas. A chave do navegador continua `meu-vice-v1`; os dados existentes permanecem no mesmo endereço.
+
 ## Publicar no GitHub Pages
 
 1. Crie o repositório `meu-vice` na sua conta GitHub. No plano gratuito, use um repositório público.
@@ -19,7 +36,7 @@ Não envie seus backups pessoais para o repositório. O site publicado será ace
 
 ## Dependências e funcionamento
 
-HTML, CSS e JavaScript sem compilação. Leaflet 1.9.4 acompanha o projeto em `vendor`; sua licença está em `vendor/LEAFLET-LICENSE.txt`. O mapa base é carregado de `fbritoferreira.github.io/gta6`, portanto depende de internet e da disponibilidade dessa fonte.
+A página final usa HTML, CSS e JavaScript. O núcleo TypeScript é compilado antes da publicação. Leaflet 1.9.4 acompanha o projeto em `vendor`; sua licença está em `vendor/LEAFLET-LICENSE.txt`. O mapa base é carregado de `fbritoferreira.github.io/gta6`, portanto depende de internet e da disponibilidade dessa fonte.
 
 ## Créditos e termos das fontes
 
