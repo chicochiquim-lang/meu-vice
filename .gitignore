@@ -1,0 +1,7 @@
+# Backups pessoais não devem ser publicados.
+meu-vice-diario*.json
+meus-pontos-leonida*.json
+.env
+.env.*
+.DS_Store
+Thumbs.db

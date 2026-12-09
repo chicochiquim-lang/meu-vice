@@ -1,0 +1,32 @@
+# Meu Vice — mapa e diário de jogo
+
+Aplicativo estático para PC, em português do Brasil. Mapa interativo, 10.254 locais de uma base comunitária, 99 categorias, ícones, favoritos, anotações e progresso manual.
+
+## Publicar no GitHub Pages
+
+1. Crie o repositório `meu-vice` na sua conta GitHub. No plano gratuito, use um repositório público.
+2. Envie os arquivos desta pasta para a raiz do repositório, mantendo a pasta `vendor`.
+3. Em **Settings → Pages**, escolha **Deploy from a branch**, branch **main** e pasta **/(root)**. Salve.
+4. Aguarde o GitHub confirmar a publicação. O endereço esperado, se publicado na conta chicochiquim-lang, é `https://chicochiquim-lang.github.io/meu-vice/`.
+
+Este pacote não é confirmação de publicação. Não inclui `.git`, credenciais, configuração privada de hospedagem nem backups pessoais.
+
+## Transferir seu progresso
+
+Antes de trocar de endereço, no app antigo abra **Conexões → Exportar diário**. No novo endereço, use **Conexões → Importar diário**. O armazenamento do navegador é separado por endereço; o novo site não lê automaticamente o progresso do antigo.
+
+Não envie seus backups pessoais para o repositório. O site publicado será acessível ao público; o progresso pessoal continua armazenado no navegador de cada visitante, sem sincronização pela nuvem ou conexão com PSN/PS5.
+
+## Dependências e funcionamento
+
+HTML, CSS e JavaScript sem compilação. Leaflet 1.9.4 acompanha o projeto em `vendor`; sua licença está em `vendor/LEAFLET-LICENSE.txt`. O mapa base é carregado de `fbritoferreira.github.io/gta6`, portanto depende de internet e da disponibilidade dessa fonte.
+
+## Créditos e termos das fontes
+
+- Catálogo: [GTA6Help](https://gta6help.com/map/data/). Seus próprios campos e registros são CC BY 4.0; registros das fontes a seguir mantêm seus termos originais. O arquivo `locations.json` preserva a descrição das fontes e licenças.
+- Locais: [GTAVIMap por jeanropke](https://jeanropke.github.io/GTAVIMap/), reutilização conforme os termos da fonte e os direitos dos proprietários do jogo.
+- Edificações: [GTA VI Landmarks Data, GTADB e colaboradores](https://map.gtadb.org), CC BY 4.0.
+- Cartografia: [Open GTA 6 Map, fbritoferreira e colaboradores](https://github.com/fbritoferreira/gta6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As imagens remotas são usadas sem alteração.
+- Meu Vice acrescenta interface em português do Brasil, traduções de categorias e nomes genéricos, ícones vetoriais próprios, busca, progresso local e importação de backups. Nomes próprios e coordenadas das fontes são preservados.
+
+Projeto independente, sem vínculo com Sony, Rockstar Games, Take-Two Interactive, GTA6Help ou Vice Mapa. Dados comunitários podem conter posições aproximadas e não garantem cobertura completa do jogo.
