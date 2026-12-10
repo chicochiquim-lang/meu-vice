@@ -46,14 +46,18 @@ Não envie seus backups pessoais para o repositório. O site publicado será ace
 
 ## Dependências e funcionamento
 
-A página final usa HTML, CSS e JavaScript. O núcleo TypeScript é compilado antes da publicação. Leaflet 1.9.4 acompanha o projeto em `vendor`; sua licença está em `vendor/LEAFLET-LICENSE.txt`. O mapa base é carregado de `fbritoferreira.github.io/gta6`, portanto depende de internet e da disponibilidade dessa fonte.
+A página final usa HTML, CSS e JavaScript. O núcleo TypeScript é compilado antes da publicação. Leaflet 1.9.4 acompanha o projeto em `vendor`; sua licença está em `vendor/LEAFLET-LICENSE.txt`. O mapa base é carregado de `map.stateofleonida.net/tiles/YANIS/v17`, portanto depende de internet e da disponibilidade dessa fonte.
 
 ## Créditos e termos das fontes
 
 - Catálogo: [GTA6Help](https://gta6help.com/map/data/). Seus próprios campos e registros são CC BY 4.0; registros das fontes a seguir mantêm seus termos originais. O arquivo `locations.json` preserva a descrição das fontes e licenças.
 - Locais: [GTAVIMap por jeanropke](https://jeanropke.github.io/GTAVIMap/), reutilização conforme os termos da fonte e os direitos dos proprietários do jogo.
 - Edificações: [GTA VI Landmarks Data, GTADB e colaboradores](https://map.gtadb.org), CC BY 4.0.
-- Cartografia: [Open GTA 6 Map, fbritoferreira e colaboradores](https://github.com/fbritoferreira/gta6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As imagens remotas são usadas sem alteração.
+- Cartografia: [YANIS V17 · gtadb.org e todos os colaboradores](https://gtadb.net/gta-6-map/credits/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As imagens remotas são usadas sem alteração.
 - Meu Vice acrescenta interface em português do Brasil, traduções de categorias e nomes genéricos, ícones vetoriais próprios, busca, progresso local e importação de backups. Nomes próprios e coordenadas das fontes são preservados.
 
 Projeto independente, sem vínculo com Sony, Rockstar Games, Take-Two Interactive, GTA6Help ou Vice Mapa. Dados comunitários podem conter posições aproximadas e não garantem cobertura completa do jogo.
+
+## Alinhamento do Yanis V17
+
+Cartografia comunitária de 21000 × 20000 pixels, limites X de -17000 a 4000 e Y de -9000 a 11000, resolução nativa no zoom 6. Configuração pública: https://map.stateofleonida.net/data/maps/yanis.json. As imagens são usadas sem alteração, nas variantes normal e dark. A projeção do Leaflet converte as coordenadas internas existentes para esse enquadramento; as coordenadas, os identificadores e os backups continuam no formato anterior. A precisão de cada ponto continua dependendo da fonte do catálogo.
