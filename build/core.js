@@ -2,6 +2,25 @@
 /** Núcleo de dados do Meu Vice. O formato de backup versão 1 permanece compatível. */
 var ViceCore;
 (function (ViceCore) {
+    function defaultMapPreferences() {
+        return { appearance: 'classic', theme: 'night', brightness: 100,
+            markerSize: 'standard', showGrid: false, showMarkers: true };
+    }
+    ViceCore.defaultMapPreferences = defaultMapPreferences;
+    function readMapPreferences(value) {
+        const defaults = defaultMapPreferences();
+        if (!record(value))
+            return defaults;
+        return {
+            appearance: value.appearance === 'ambient' || value.appearance === 'cinematic' ? value.appearance : 'classic',
+            theme: value.theme === 'day' ? 'day' : 'night',
+            brightness: finite(value.brightness) && value.brightness >= 40 && value.brightness <= 120 ? value.brightness : 100,
+            markerSize: value.markerSize === 'compact' || value.markerSize === 'bold' ? value.markerSize : 'standard',
+            showGrid: typeof value.showGrid === 'boolean' ? value.showGrid : false,
+            showMarkers: typeof value.showMarkers === 'boolean' ? value.showMarkers : true
+        };
+    }
+    ViceCore.readMapPreferences = readMapPreferences;
     const activityTypes = ['Missão', 'Coletável', 'Veículo', 'Local', 'Troféu', 'Outro'];
     const record = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
     const text = (value, max) => typeof value === 'string' && value.length <= max;
