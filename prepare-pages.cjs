@@ -26,7 +26,7 @@ for (const file of publicFiles) fs.copyFileSync(file, path.join(output, file));
 for (const directory of ['vendor', 'build']) fs.cpSync(directory, path.join(output, directory), {recursive: true});
 fs.mkdirSync(path.join(output, 'tiles/gtadb'), {recursive: true});
 fs.cpSync(tiles, path.join(output, 'tiles/gtadb/day'), {recursive: true});
-fs.writeFileSync(path.join(output, 'tiles/gtadb/empty.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><path fill="#348e9e" d="M0 0h256v256H0z"/></svg>');
+fs.writeFileSync(path.join(output, 'tiles/gtadb/empty.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><path fill="#2f90b0" d="M0 0h256v256H0z"/></svg>');
 fs.copyFileSync(path.join(upstream, 'LICENSE-DATA'), path.join(output, 'tiles/gtadb/LICENSE-DATA.txt'));
 fs.writeFileSync(path.join(output, 'tiles/gtadb/source.json'), JSON.stringify({
   source: 'https://github.com/rolux/gtadb.org', revision,

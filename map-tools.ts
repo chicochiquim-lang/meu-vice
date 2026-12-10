@@ -113,6 +113,8 @@ namespace ViceMapTools {
     layout.dataset.appearance = preferences.appearance;
     layout.style.setProperty('--marker-scale', { compact: '.8', standard: '1', bold: '1.25' }[preferences.markerSize]);
     if (tileTheme !== preferences.theme) { tileTheme = preferences.theme; setTiles(); }
+    const oceanBrightness = preferences.brightness / 100 * (preferences.theme === 'night' ? .55 : 1);
+    node('worldCanvas').style.backgroundColor = 'rgb(' + [47, 144, 176].map(channel => Math.round(channel * oceanBrightness)).join(',') + ')';
     const tilePane = worldMap?.getPane('tilePane'); if (tilePane) tilePane.style.filter = 'brightness(' + preferences.brightness / 100 * (preferences.theme === 'night' ? .55 : 1) + ')';
     node('toolsBrightnessValue').textContent = preferences.brightness + '%'; node<HTMLInputElement>('toolsBrightness').value = String(preferences.brightness);
     node<HTMLInputElement>('toolsShowMarkers').checked = preferences.showMarkers; node<HTMLInputElement>('toolsShowGrid').checked = preferences.showGrid;
