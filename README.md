@@ -4,6 +4,16 @@ Aplicativo estático para PC, em português do Brasil. Mapa interativo, 10.254 l
 
 Site: https://chicochiquim-lang.github.io/meu-vice/
 
+## Controles do mapa
+
+- Barra de ferramentas: camadas, configurações, progresso, atalhos, zoom, tela cheia e link para a visualização atual.
+- Aparências Clássico, Ambiente e Cinema; cartografia clara ou escura, brilho e ícones compactos, padrão ou grandes.
+- Grade de coordenadas a partir do zoom 2, indicação das coordenadas do cursor e navegação para X/Y informados.
+- Atalhos por grupo e filtro por fonte; painel de encontrados e favoritos com busca.
+- Coleções mostram **locais de cartas cadastrados**, separados por categoria. Não são um inventário de cartas únicas, e visitar um ponto não confirma obter uma carta.
+
+As preferências ficam em `meu-vice-map-v1`, separadas do diário `meu-vice-v1`. A grade e os links usam o sistema de coordenadas já adotado pelo mapa. O progresso continua manual e local. Não foi adicionada sincronização por conta nem cartografias com alinhamento não verificado.
+
 ## Desenvolvimento com TypeScript
 
 A migração é gradual. O núcleo `core.ts` usa TypeScript em modo estrito e reúne os tipos de atividades, backups e locais, validação de dados externos, armazenamento, mesclagem de diários, importação do projeto antigo e conversão de coordenadas. A interface do mapa continua em JavaScript e usa esse núcleo compilado.

@@ -1,5 +1,27 @@
 /** Núcleo de dados do Meu Vice. O formato de backup versão 1 permanece compatível. */
 namespace ViceCore {
+  export interface MapPreferences {
+    appearance: 'classic' | 'ambient' | 'cinematic';
+    theme: 'day' | 'night'; brightness: number;
+    markerSize: 'compact' | 'standard' | 'bold';
+    showGrid: boolean; showMarkers: boolean;
+  }
+  export function defaultMapPreferences(): MapPreferences {
+    return { appearance: 'classic', theme: 'night', brightness: 100,
+      markerSize: 'standard', showGrid: false, showMarkers: true };
+  }
+  export function readMapPreferences(value: unknown): MapPreferences {
+    const defaults = defaultMapPreferences();
+    if (!record(value)) return defaults;
+    return {
+      appearance: value.appearance === 'ambient' || value.appearance === 'cinematic' ? value.appearance : 'classic',
+      theme: value.theme === 'day' ? 'day' : 'night',
+      brightness: finite(value.brightness) && value.brightness >= 40 && value.brightness <= 120 ? value.brightness : 100,
+      markerSize: value.markerSize === 'compact' || value.markerSize === 'bold' ? value.markerSize : 'standard',
+      showGrid: typeof value.showGrid === 'boolean' ? value.showGrid : false,
+      showMarkers: typeof value.showMarkers === 'boolean' ? value.showMarkers : true
+    };
+  }
   export type ActivityType = 'Missão' | 'Coletável' | 'Veículo' | 'Local' | 'Troféu' | 'Outro';
   export interface Point { x: number; y: number }
   export interface GamePoint extends Point { accuracy?: string; checked?: string }

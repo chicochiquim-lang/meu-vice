@@ -56,3 +56,10 @@ test('busca normaliza acentos sem alterar nomes armazenados',()=>{
   assert.equal(core.safeReferenceUrl('https://www.ign.com/wikis/gta-6'),'https://www.ign.com/wikis/gta-6');
   assert.equal(core.safeReferenceUrl('data:text/html,teste'),'');
 });
+test('preferências aceitam valores válidos e recuperam padrões quando inválidas',()=>{
+  const valid=core.readMapPreferences({appearance:'ambient',theme:'day',brightness:70,markerSize:'bold',showGrid:true,showMarkers:false});
+  assert.equal(valid.brightness,70);assert.equal(valid.markerSize,'bold');assert.equal(valid.showGrid,true);assert.equal(valid.showMarkers,false);
+  const invalid=core.readMapPreferences({appearance:'unknown',theme:'invalid',brightness:10000,markerSize:'huge',showGrid:'sim',showMarkers:null});
+  assert.deepEqual(plain(invalid),plain(core.defaultMapPreferences()));
+  assert.deepEqual(plain(core.readMapPreferences(null)),plain(core.defaultMapPreferences()));
+});

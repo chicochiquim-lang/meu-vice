@@ -13,9 +13,14 @@
     "forceConsistentCasingInFileNames": true,
     "rootDir": ".",
     "outDir": "build",
-    "removeComments": false
+    "removeComments": false,
+    "types": [
+      "leaflet"
+    ]
   },
   "include": [
-    "core.ts"
+    "core.ts",
+    "map-tools.ts",
+    "map-globals.d.ts"
   ]
 }

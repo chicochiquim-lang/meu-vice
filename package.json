@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/chicochiquim-lang/meu-vice#readme",
   "devDependencies": {
+    "@types/leaflet": "1.9.23",
     "typescript": "7.0.2"
   },
   "private": true

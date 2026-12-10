@@ -1,0 +1,16 @@
+declare const state: ViceCore.Diary;
+declare const locations: ViceCore.MapLocation[];
+declare const worldMap: L.Map | null;
+declare const worldLayer: L.LayerGroup | null;
+declare let tileTheme: 'day' | 'night';
+declare function setTiles(): void;
+declare let drawWorld: () => void;
+declare let filteredWorld: () => ViceCore.MapLocation[];
+declare function showView(view: string): void;
+declare let showLocation: (location: ViceCore.MapLocation, pan?: boolean) => void;
+declare let showPersonalPoint: (entry: ViceCore.Activity, pan?: boolean) => void;
+declare function categoryName(location: ViceCore.MapLocation): string;
+declare function localName(location: ViceCore.MapLocation): string;
+declare function categorySymbol(category: string): HTMLElement;
+declare const groupPT: Record<string, string>;
+declare function toast(message: string): void;
