@@ -7,7 +7,7 @@ namespace ViceCore {
     showGrid: boolean; showMarkers: boolean;
   }
   export function defaultMapPreferences(): MapPreferences {
-    return { appearance: 'classic', theme: 'night', brightness: 100,
+    return { appearance: 'classic', theme: 'day', brightness: 100,
       markerSize: 'standard', showGrid: false, showMarkers: true };
   }
   export function readMapPreferences(value: unknown): MapPreferences {
@@ -15,7 +15,7 @@ namespace ViceCore {
     if (!record(value)) return defaults;
     return {
       appearance: value.appearance === 'ambient' || value.appearance === 'cinematic' ? value.appearance : 'classic',
-      theme: value.theme === 'day' ? 'day' : 'night',
+      theme: value.theme === 'night' ? 'night' : 'day',
       brightness: finite(value.brightness) && value.brightness >= 40 && value.brightness <= 120 ? value.brightness : 100,
       markerSize: value.markerSize === 'compact' || value.markerSize === 'bold' ? value.markerSize : 'standard',
       showGrid: typeof value.showGrid === 'boolean' ? value.showGrid : false,
