@@ -46,18 +46,22 @@ Não envie seus backups pessoais para o repositório. O site publicado será ace
 
 ## Dependências e funcionamento
 
-A página final usa HTML, CSS e JavaScript. O núcleo TypeScript é compilado antes da publicação. Leaflet 1.9.4 acompanha o projeto em `vendor`; sua licença está em `vendor/LEAFLET-LICENSE.txt`. O mapa base é carregado de `map.stateofleonida.net/tiles/YANIS/v17`, portanto depende de internet e da disponibilidade dessa fonte.
+A página final usa HTML, CSS e JavaScript. O núcleo TypeScript é compilado antes da publicação. Leaflet 1.9.4 acompanha o projeto em `vendor`; sua licença está em `vendor/LEAFLET-LICENSE.txt`. O mapa base é carregado de arquivos locais em `tiles/gtadb/day`, portanto depende de internet e da disponibilidade dessa fonte.
 
 ## Créditos e termos das fontes
 
 - Catálogo: [GTA6Help](https://gta6help.com/map/data/). Seus próprios campos e registros são CC BY 4.0; registros das fontes a seguir mantêm seus termos originais. O arquivo `locations.json` preserva a descrição das fontes e licenças.
 - Locais: [GTAVIMap por jeanropke](https://jeanropke.github.io/GTAVIMap/), reutilização conforme os termos da fonte e os direitos dos proprietários do jogo.
 - Edificações: [GTA VI Landmarks Data, GTADB e colaboradores](https://map.gtadb.org), CC BY 4.0.
-- Cartografia: [YANIS V17 · gtadb.org e todos os colaboradores](https://gtadb.net/gta-6-map/credits/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As imagens remotas são usadas sem alteração.
+- Cartografia: [GTA VI Map Tiles · gtadb.org e todos os colaboradores](https://github.com/rolux/gtadb.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As imagens remotas são usadas sem alteração.
 - Meu Vice acrescenta interface em português do Brasil, traduções de categorias e nomes genéricos, ícones vetoriais próprios, busca, progresso local e importação de backups. Nomes próprios e coordenadas das fontes são preservados.
 
 Projeto independente, sem vínculo com Sony, Rockstar Games, Take-Two Interactive, GTA6Help ou Vice Mapa. Dados comunitários podem conter posições aproximadas e não garantem cobertura completa do jogo.
 
-## Alinhamento do Yanis V17
+## Base Leonida do GTADB e publicação
 
-Cartografia comunitária de 21000 × 20000 pixels, limites X de -17000 a 4000 e Y de -9000 a 11000, resolução nativa no zoom 6. Configuração pública: https://map.stateofleonida.net/data/maps/yanis.json. As imagens são usadas sem alteração, nas variantes normal e dark. A projeção do Leaflet converte as coordenadas internas existentes para esse enquadramento; as coordenadas, os identificadores e os backups continuam no formato anterior. A precisão de cada ponto continua dependendo da fonte do catálogo.
+A cartografia day vem de rolux/gtadb.org, revisão 12a297d7fabe492437eb124c4fb9388a9ca7b432, diretório maps/tiles/6/day. São 31.022 JPEGs (86.207.248 bytes), zoom nativo 0 a 6. Os arquivos originais não são modificados; a opção Escurecido aplica brilho via CSS. Dados/imagens sob CC BY 4.0, com atribuição a gtadb.org e todos os colaboradores. Não há requisições de imagens aos servidores do GTADB.
+
+O fluxo .github/workflows/pages.yml testa o núcleo, baixa a revisão fixa pelo GitHub, valida contagem e tamanho, prepara somente arquivos públicos e publica o artefato no GitHub Pages. Configure Settings → Pages → Source como GitHub Actions. Nunca inclua backups pessoais. O manifesto público tiles/gtadb/source.json registra a origem e a revisão.
+
+Para preparar localmente, faça checkout dessa revisão em uma pasta separada com mapas/tiles/6/day (diretório real: maps/tiles/6/day) e LICENSE-DATA e execute npm ci, npm test e node prepare-pages.cjs CAMINHO_DO_CHECKOUT. A pasta _site precisa estar ausente. O diário continua em meu-vice-v1, e os identificadores e coordenadas são preservados. As posições comunitárias mantêm as limitações das fontes.

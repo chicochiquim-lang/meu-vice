@@ -6,3 +6,6 @@ meus-pontos-leonida*.json
 .DS_Store
 Thumbs.db
 node_modules/
+
+_site/
+_upstream/
