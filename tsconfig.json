@@ -21,6 +21,7 @@
   "include": [
     "core.ts",
     "map-tools.ts",
-    "map-globals.d.ts"
+    "map-globals.d.ts",
+    "explore-tools.ts"
   ]
 }

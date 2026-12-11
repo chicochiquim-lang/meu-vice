@@ -115,7 +115,7 @@ namespace ViceMapTools {
     if (tileTheme !== preferences.theme) { tileTheme = preferences.theme; setTiles(); }
     const oceanBrightness = preferences.brightness / 100 * (preferences.theme === 'night' ? .55 : 1);
     node('worldCanvas').style.backgroundColor = 'rgb(' + [47, 144, 176].map(channel => Math.round(channel * oceanBrightness)).join(',') + ')';
-    const tilePane = worldMap?.getPane('tilePane'); if (tilePane) tilePane.style.filter = 'brightness(' + preferences.brightness / 100 * (preferences.theme === 'night' ? .55 : 1) + ')';
+    const tilePane = worldMap?.getPane('tilePane'); if (tilePane) tilePane.style.filter = 'brightness(' + preferences.brightness / 100 * (preferences.theme === 'night' ? .55 : 1) + ')' + (layout.dataset.cartographyStyle === 'contrast' ? ' contrast(1.35) saturate(.6)' : '');
     node('toolsBrightnessValue').textContent = preferences.brightness + '%'; node<HTMLInputElement>('toolsBrightness').value = String(preferences.brightness);
     node<HTMLInputElement>('toolsShowMarkers').checked = preferences.showMarkers; node<HTMLInputElement>('toolsShowGrid').checked = preferences.showGrid;
     node('worldTheme').textContent = preferences.theme === 'night' ? 'Mapa claro' : 'Mapa escuro';

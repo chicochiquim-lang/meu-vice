@@ -65,3 +65,13 @@ A cartografia day vem de rolux/gtadb.org, revisão 12a297d7fabe492437eb124c4fb93
 O fluxo .github/workflows/pages.yml testa o núcleo, baixa a revisão fixa pelo GitHub, valida contagem e tamanho, prepara somente arquivos públicos e publica o artefato no GitHub Pages. Configure Settings → Pages → Source como GitHub Actions. Nunca inclua backups pessoais. O manifesto público tiles/gtadb/source.json registra a origem e a revisão.
 
 Para preparar localmente, faça checkout dessa revisão em uma pasta separada com mapas/tiles/6/day (diretório real: maps/tiles/6/day) e LICENSE-DATA e execute npm ci, npm test e node prepare-pages.cjs CAMINHO_DO_CHECKOUT. A pasta _site precisa estar ausente. O diário continua em meu-vice-v1, e os identificadores e coordenadas são preservados. As posições comunitárias mantêm as limitações das fontes.
+
+## Exploração e revisão do GTADB
+
+Incluídos: visualização 3D em perspectiva plana baseada no Map3DFlat (MIT), desenho manual de percursos, desfazer/inverter/limpar, metros/km ou milhas, tempo estimado por velocidade constante e atalhos. A conversão para tempo de jogo é um fator configurado pelo usuário, sem assumir uma relação oficial do relógio. O estilo Alto contraste é um filtro da cartografia GTA original.
+
+O código adaptado está em vendor/gtadb-map3dflat.js, com a licença em vendor/GTADB-LICENSE.txt. Alterações: tiles locais day, tamanho do contêiner, foco de teclado e cores. O 3D é um plano em perspectiva, sem altimetria. Quando WebGL não está disponível, permanece em 2D. Pins de 3D usam cores de progresso e mostram até 1.500 locais próximos; os ícones detalhados continuam em 2D.
+
+Revisão da fonte 12a297d7fabe492437eb124c4fb9388a9ca7b432: 6.049 registros de landmarks, 5.951 com coordenadas. Dos 5.044 IDs GTADB já presentes no Meu Vice, todos foram localizados na fonte; 2.066 possuem referência de endereço real e 2.404 possuem etiquetas. Existem 913 IDs adicionais com coordenadas, ainda não integrados. A pasta de fotos tem 4.711 arquivos; disponibilidade e licença individual devem ser preservadas numa futura importação seletiva.
+
+Prioridades recomendadas: enriquecer fichas com etiquetas, contraparte real e fotos hospedadas localmente; revisar os 913 novos pontos; ampliar a busca por identificador e etiquetas. API de elevação, geocodificação e mapa estático requer um servidor Flask/Pillow e arquivos api/data excluídos do repositório. A camada gtadb,1 também está excluída pelo .gitignore da fonte. Não há base disponível nessa cópia para rotas automáticas por ruas ou relevo 3D. Esses serviços não foram ativados.
