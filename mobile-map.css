@@ -1,4 +1,5 @@
 /* Keep map navigation independent from the site's global nav rules. */
+.enhancedMap #worldCanvas{position:absolute!important}
 .mapToolRail{width:auto;flex-wrap:nowrap}.mapToolRail button{flex:0 0 auto}.categoryShortcuts{width:44px;flex-wrap:nowrap}.categoryShortcuts button{flex:0 0 auto}.mobileCloseFilters{display:none}
 @media(max-width:999px){
 body:has(#worldView:not([hidden])) header{padding:10px 12px;gap:10px;min-height:0}

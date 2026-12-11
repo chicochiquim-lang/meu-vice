@@ -1,6 +1,7 @@
 namespace ViceMobile {
   const layout = document.querySelector<HTMLElement>('.worldLayout')!, sidebar = document.querySelector<HTMLElement>('.worldSidebar')!;
   const toggle = document.getElementById('worldPanelToggle') as HTMLButtonElement;
+  document.getElementById('worldCanvas')!.style.removeProperty('position');
   const media = window.matchMedia('(max-width:999px)');
   sidebar.id = 'mobileMapFilters'; toggle.setAttribute('aria-controls',sidebar.id);
   const close = document.createElement('button'); close.type = 'button'; close.className = 'mobileCloseFilters'; close.textContent = 'Voltar ao mapa'; sidebar.prepend(close);
