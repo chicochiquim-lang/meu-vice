@@ -1,7 +1,7 @@
 /** Additional exploration tools. Diary storage and location identities stay unchanged. */
 namespace ViceExplore {
   interface Preferences { unit: 'm' | 'mi'; clock: 'real' | 'game'; style: 'gta' | 'contrast'; speed: number; ratio: number }
-  interface Landmark { id: string; igCoordinates: [number, number]; color: string; count: number }
+  interface Landmark { id: string; igCoordinates: [number, number]; color: string; count: number; iconPath?: string; done?: boolean; favorite?: boolean }
   interface FlatView { element: HTMLElement; show(): void; hide(): void; set(options: Record<string, unknown>): void; get(): {x: number; y: number; z: number}; addEventListener(name: string, callback: EventListener): void }
   const storageKey = 'meu-vice-explore-v1';
   let preferences: Preferences = {unit: 'm', clock: 'real', style: 'gta', speed: 50, ratio: 1};
@@ -79,6 +79,8 @@ namespace ViceExplore {
     clusters.clear();
     if (shown) for (const item of filteredWorld()) { const key = view.z >= 5 ? item.key : Math.floor(item.x / size) + ':' + Math.floor(item.y / size); const cell = cells.get(key) ?? []; cell.push(item); cells.set(key, cell); }
     const pins: Landmark[] = Array.from(cells, ([key, items]) => { const item = items[0]!; const entry = entries.get('catalog:' + item.key); const x = items.reduce((sum, item) => sum + item.x, 0) / items.length, y = items.reduce((sum, item) => sum + item.y, 0) / items.length; const id = items.length > 1 ? 'cluster:' + key : item.key; if (items.length > 1) clusters.set(id, {x, y}); return {id, igCoordinates: [x, y] as [number, number], color: items.length > 1 ? '91e7d1' : entry?.done ? 'ff79b5' : entry?.favorite ? 'ffdb86' : '91e7d1', count: items.length}; }).sort((a, b) => Math.hypot(a.igCoordinates[0] - view.x, a.igCoordinates[1] - view.y) - Math.hypot(b.igCoordinates[0] - view.x, b.igCoordinates[1] - view.y)).slice(0, 1500);
+    const pinLocations = new Map(filteredWorld().map(item => [item.key, item]));
+    for (const pin of pins) { if (pin.count > 1) { pin.color = 'e9c779'; continue; } const item = pinLocations.get(pin.id); if (!item) continue; const visual = categoryVisuals[item.category] ?? categoryVisuals.personal; const entry = entries.get('catalog:' + item.key); if (visual) { pin.color = visual.color.slice(1); pin.iconPath = iconPaths[visual.glyph] ?? ''; } pin.done = !!entry?.done; pin.favorite = !!entry?.favorite; }
     flat.set({landmarks: pins, currentLandmarks: pins});
   }
   function syncFlatView(): void { if (!flat || !worldMap) return; const view = flat.get(); syncing = true; worldMap.setView(ViceCore.gameToMap(view.x, view.y), view.z, {animate: false}); syncing = false; refreshPins(); }
@@ -128,3 +130,5 @@ namespace ViceExplore {
 declare const gtadb: {Map3DFlat: new (options: Record<string, unknown>) => {element: HTMLElement; show(): void; hide(): void; set(options: Record<string, unknown>): void; get(): {x: number; y: number; z: number}; addEventListener(name: string, callback: EventListener): void}};
 declare const selectedLocation: ViceCore.MapLocation | null;
 declare const placingLegacy: string | null;
+declare const categoryVisuals: Record<string, {glyph: string; color: string}>;
+declare const iconPaths: Record<string, string>;
