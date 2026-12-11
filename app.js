@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),key='meu-vice-v1';
 let state=ViceCore.emptyDiary(),point=null;
 try{const saved=ViceCore.loadDiary(localStorage,key);if(saved)state=saved;}catch{}
 function toast(message){$('toast').textContent=message;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',4500)}
-function save(){try{ViceCore.persistDiary(localStorage,key,state);return true}catch{toast('Não foi possível salvar. Exporte o diário para preservar seus dados.');return false}}
+function save(){try{ViceCore.persistDiary(localStorage,key,state);document.dispatchEvent(new Event('vice:diary-saved'));return true}catch{toast('Não foi possível salvar. Exporte o diário para preservar seus dados.');return false}}
 function el(tag,text,className){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(className)e.className=className;return e}
 function log(text){state.events.unshift({id:crypto.randomUUID(),text,date:new Date().toISOString()});state.events=state.events.slice(0,1000)}
 function matches(i){const q=$('search').value.toLocaleLowerCase('pt-BR');return (!q||(i.name+' '+i.notes).toLocaleLowerCase('pt-BR').includes(q))&&(!$('category').value||i.type===$('category').value)&&(!$('status').value||($('status').value==='done')===i.done)}

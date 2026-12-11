@@ -23,6 +23,7 @@
     "map-tools.ts",
     "map-globals.d.ts",
     "explore-tools.ts",
-    "location-details.ts"
+    "location-details.ts",
+    "backup-reminder.ts"
   ]
 }
