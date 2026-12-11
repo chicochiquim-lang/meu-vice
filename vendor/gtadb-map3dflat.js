@@ -1,4 +1,4 @@
-/* GTADB.ORG Map3DFlat, MIT. Adapted by Meu Vice: local day tiles, container sizing, keyboard focus, theme colors. See GTADB-LICENSE.txt. */
+/* GTADB.ORG Map3DFlat, MIT. Adapted by Meu Vice: local day tiles, container sizing, keyboard focus, theme colors, category badges and clusters. See GTADB-LICENSE.txt. */
 var gtadb = window.gtadb || {};
 window.gtadb = gtadb;
 
@@ -553,24 +553,40 @@ gtadb.Map3DFlat = function(options) {
             return a.y - b.y;
         }).forEach(function(marker) {
             const selected = marker.landmark.id == self.l;
-            drawMarkerPin(ctx, marker.x, marker.y, marker.landmark.color, selected, marker.landmark.count || 1);
+            drawMarkerPin(ctx, marker.x, marker.y, marker.landmark.color, selected, marker.landmark.count || 1, marker.landmark);
         });
         self.visibleMarkers = markers;
     };
-    function drawMarkerPin(ctx, x, y, color, selected, count) {
-        if (count > 1) { ctx.save(); ctx.beginPath(); ctx.arc(x,y,15,0,Math.PI*2); ctx.fillStyle='#102c34'; ctx.fill(); ctx.strokeStyle='#'+color; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#eafff8'; ctx.font='bold 11px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(count),x,y); ctx.restore(); return; }
-        const size = 24;
-        const border = selected ? 4 : 2;
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(Math.PI / 4);
-        ctx.fillStyle = "#" + color;
-        ctx.strokeStyle = "rgb(255,255,255)";
-        ctx.lineWidth = border;
-        ctx.beginPath();
-        markerPinPath(ctx, -size, -size, size, size, size / 2);
-        ctx.fill();
-        ctx.stroke();
+    const categoryPaths = new Map();
+    function drawMarkerPin(ctx, x, y, color, selected, count, landmark) {
+        ctx.save(); ctx.translate(x,y);
+        ctx.shadowColor='#0008'; ctx.shadowBlur=5; ctx.shadowOffsetY=2;
+        if (count > 1) {
+            ctx.beginPath(); ctx.arc(0,0,15,0,Math.PI*2);
+            ctx.fillStyle='#141b29'; ctx.fill(); ctx.strokeStyle='#e9c779'; ctx.lineWidth=2; ctx.stroke();
+            ctx.shadowBlur=0; ctx.shadowOffsetY=0; ctx.fillStyle='#fff'; ctx.font='bold 11px system-ui';
+            ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(count),0,0);
+        } else {
+            const border=landmark.done ? '#ff80b6' : '#fff';
+            if (selected) { ctx.beginPath(); markerPinPath(ctx,-18,-21,36,36,8); ctx.fillStyle='#ffd576'; ctx.fill(); }
+            ctx.beginPath(); markerPinPath(ctx,-14,-17,28,28,6);
+            ctx.moveTo(-4,11); ctx.lineTo(0,16); ctx.lineTo(4,11);
+            ctx.fillStyle='#'+color; ctx.fill(); ctx.strokeStyle=border; ctx.lineWidth=2; ctx.stroke();
+            ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+            if (landmark.iconPath) {
+                let path=categoryPaths.get(landmark.iconPath);
+                if (!path) { path=new Path2D(landmark.iconPath); categoryPaths.set(landmark.iconPath,path); }
+                ctx.save(); ctx.translate(-10.5,-13.5); ctx.scale(.875,.875);
+                ctx.strokeStyle='#fff'; ctx.lineWidth=2.25; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke(path); ctx.restore();
+            }
+            const badge=function(bx, text, fill) {
+                ctx.beginPath(); ctx.arc(bx,-18,7,0,Math.PI*2); ctx.fillStyle=fill; ctx.fill();
+                ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.stroke(); ctx.fillStyle='#142333';
+                ctx.font='bold 10px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(text,bx,-18);
+            };
+            if (landmark.done) badge(13,'✓','#ff80b6');
+            if (landmark.favorite) badge(-13,'★','#ffd576');
+        }
         ctx.restore();
     }
     function markerPinPath(ctx, x, y, w, h, r) {
