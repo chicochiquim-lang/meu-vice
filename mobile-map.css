@@ -1,0 +1,33 @@
+/* Keep map navigation independent from the site's global nav rules. */
+.mapToolRail{width:auto;flex-wrap:nowrap}.mapToolRail button{flex:0 0 auto}.categoryShortcuts{width:44px;flex-wrap:nowrap}.categoryShortcuts button{flex:0 0 auto}.mobileCloseFilters{display:none}
+@media(max-width:999px){
+body:has(#worldView:not([hidden])) header{padding:10px 12px;gap:10px;min-height:0}
+body:has(#worldView:not([hidden])) header>nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;width:100%;overflow-x:auto;scrollbar-width:none;gap:4px;padding-bottom:3px}
+body:has(#worldView:not([hidden])) header>nav button{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px 11px}
+body:has(#worldView:not([hidden])) main{max-width:none;width:100%;padding:0 8px}
+body:has(#worldView:not([hidden])) footer{display:none}
+.mapHeading{padding:10px 3px}.mapHeading h2,.mapHeading .badge{display:none}.mapHeading .eyebrow{font-size:11px;margin:0}
+.worldLayout.enhancedMap{display:block;position:relative;height:calc(100dvh - 174px);min-height:320px;overflow:hidden}
+.enhancedMap .worldMain{height:100%;width:100%;overflow:hidden;position:relative}
+.enhancedMap #worldCanvas{position:absolute;inset:0 0 33px;width:100%;height:auto!important}
+.enhancedMap .worldLegend{position:absolute;bottom:0;left:0;right:0;z-index:600;min-height:33px;padding:7px 8px;gap:9px;font-size:11px;background:var(--panel)}
+.enhancedMap .worldToolbar{display:flex;position:absolute;top:8px;left:8px;right:auto;z-index:720;padding:0;pointer-events:none}
+.enhancedMap .worldToolbar>button{display:none}.enhancedMap .worldToolbar>#worldPanelToggle{display:block;pointer-events:auto;padding:10px 13px;background:#142330;border:1px solid #729b9e;font-size:13px}
+.enhancedMap .mapToolRail{top:8px;right:7px;left:auto;width:44px;max-height:calc(100% - 55px);padding:4px;overflow-y:auto;overflow-x:hidden;box-sizing:border-box}
+.enhancedMap .mapToolRail button{width:34px;min-height:36px;height:36px;margin:0;padding:6px;flex:0 0 36px}
+.enhancedMap .categoryShortcuts{display:none!important}
+.enhancedMap .worldSidebar{position:absolute;top:54px;left:8px;right:62px;bottom:42px;width:auto;height:auto;max-width:370px;padding:12px;background:#142330;border:1px solid #48606d;border-radius:10px;z-index:725;overflow:auto;overscroll-behavior:contain;box-shadow:0 8px 25px #0006}
+.enhancedMap.filtersHidden .worldSidebar{display:none}
+.mobileCloseFilters{display:block;position:sticky;top:-12px;z-index:2;width:100%;margin-bottom:14px;background:#25443f;color:#eafff8;padding:12px;font-size:14px}
+.enhancedMap .mapToolsPanel{top:54px;right:61px;left:8px;width:auto;max-width:370px;max-height:calc(100% - 98px);padding:13px;box-sizing:border-box}
+.enhancedMap .worldSelection{position:absolute;top:54px;left:8px;right:61px;width:auto;max-width:370px;max-height:calc(100% - 98px);padding:13px;overflow:auto;z-index:715;background:#142330;border:1px solid #48606d;border-radius:10px;box-shadow:0 8px 25px #0006}
+.enhancedMap .worldSelection:not(.hasSelection){display:none}.enhancedMap .worldSelection h3{font-size:20px}
+.enhancedMap .coordinateHud{top:auto;bottom:38px;right:8px;font-size:10px;padding:4px;max-width:calc(100% - 16px)}
+.enhancedMap .tileStatus{position:absolute;bottom:35px;left:8px;right:61px;z-index:705;background:#142330;font-size:12px;padding:8px}
+.enhancedMap .perspectiveHost{bottom:33px}.enhancedMap .perspectiveNote{top:55px;left:8px;font-size:10px;max-width:calc(100% - 70px)}
+.enhancedMap .routePanel{top:54px;bottom:auto;left:8px;right:61px;width:auto;max-width:370px;max-height:calc(100% - 98px);padding:13px;box-sizing:border-box}
+.worldLayout.enhancedMap:fullscreen{height:100dvh;min-height:0}
+.enhancedMap input,.enhancedMap textarea,.enhancedMap select{font-size:16px}
+}
+
+@media(max-width:999px){body:has(#worldView:not([hidden])) header>nav::-webkit-scrollbar{display:none}}

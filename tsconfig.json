@@ -24,6 +24,7 @@
     "map-globals.d.ts",
     "explore-tools.ts",
     "location-details.ts",
-    "backup-reminder.ts"
+    "backup-reminder.ts",
+    "mobile-map.ts"
   ]
 }

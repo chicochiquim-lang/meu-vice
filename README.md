@@ -85,3 +85,7 @@ Progresso por região usa o condado explicitamente informado em area/near; na au
 ## Lembrete de backup local
 
 O app mostra um lembrete quando há dados e nenhum backup confirmado; depois, volta após 7 dias ou 10 alterações, se o diário mudou. Lembrar amanhã adia por 24 horas. Exportar solicita o download JSON versão 1 existente; o app só registra uma cópia como confirmada depois que a pessoa informa ter conferido o arquivo salvo. O status fica em Conexões. Metadados do lembrete ficam em meu-vice-backup-reminder-v1, separados do diário e dos backups. O app não confirma automaticamente o destino do download e não envia o diário para a nuvem.
+
+## Mapa no celular
+
+A navegação do mapa tem largura própria para não herdar o menu principal em telas pequenas. Até 999 px, o mapa inicia com filtros recolhidos; Filtros e Voltar ao mapa abrem e fecham o painel. A navegação principal desliza horizontalmente. Os painéis de detalhes, configurações e medição têm altura limitada e rolagem interna. Preferências e progresso permanecem os mesmos.
