@@ -35,6 +35,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /maps/tiles/6/day/
+            /map/data/6/landmarks.json
+            /map/photos/6/*,ig.jpg
             /LICENSE-DATA
       - run: node prepare-pages.cjs
       - uses: actions/configure-pages@v5
