@@ -22,6 +22,7 @@
     "core.ts",
     "map-tools.ts",
     "map-globals.d.ts",
-    "explore-tools.ts"
+    "explore-tools.ts",
+    "location-details.ts"
   ]
 }

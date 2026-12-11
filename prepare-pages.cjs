@@ -21,7 +21,7 @@ if (fs.existsSync(output)) throw Error('A pasta _site já existe. Use uma pasta 
 fs.mkdirSync(output);
 const publicFiles = ['index.html', 'style.css', 'app.js', 'pt-br.js', 'category-icons.js',
   'category-icons.css', 'catalog.js', 'locations.json', 'world-map.js', 'world-map.css',
-  'desktop.js', 'desktop.css', 'map-tools.css', 'explore-tools.css', '.nojekyll'];
+  'desktop.js', 'desktop.css', 'map-tools.css', 'explore-tools.css', 'location-details.css', '.nojekyll'];
 for (const file of publicFiles) fs.copyFileSync(file, path.join(output, file));
 for (const directory of ['vendor', 'build']) fs.cpSync(directory, path.join(output, directory), {recursive: true});
 fs.mkdirSync(path.join(output, 'tiles/gtadb'), {recursive: true});
@@ -36,3 +36,5 @@ fs.writeFileSync(path.join(output, 'tiles/gtadb/source.json'), JSON.stringify({
   changes: 'Original JPEG files unchanged. Optional dimming is applied by CSS in the viewer.'
 }, null, 2));
 console.log('Pages preparado: 31.022 imagens Leonida, ' + totalBytes + ' bytes; somente arquivos públicos.');
+
+require('./prepare-landmarks.cjs')(upstream, output);
